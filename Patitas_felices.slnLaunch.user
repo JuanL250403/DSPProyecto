@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "Patitas_felices\\Patitas_felices.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "PatitasFelices\\PatitasFelices.API.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

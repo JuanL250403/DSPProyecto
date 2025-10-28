@@ -1,0 +1,328 @@
+﻿@model IEnumerable<Patitas_felices.Models.Cita>
+@{
+    ViewData["Title"] = "Mis Citas - Patitas Felices";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #ffd1dc 0%, #f8b6c9 50%, #f0a8c5 100%) !important;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .appointments-page {
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .appointments-container {
+            background: white;
+            border-radius: 25px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            padding: 50px;
+            margin: 0 auto;
+            max-width: 1400px;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 3px solid #ffb6c1;
+            padding-bottom: 20px;
+        }
+
+            .page-header h2 {
+                color: #e91e63;
+                font-size: 2.5rem;
+                font-weight: bold;
+                margin-bottom: 10px;
+            }
+
+            .page-header p {
+                color: #666;
+                font-size: 1.2rem;
+                margin: 0;
+            }
+
+        .btn-pastel-primary {
+            background: #ffb6c1;
+            border: none;
+            color: white;
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: 600;
+        }
+
+            .btn-pastel-primary:hover {
+                background: #ff91a4;
+                transform: translateY(-2px);
+                color: white;
+            }
+
+        .btn-pastel-danger {
+            background: #ff6b8b;
+            border: none;
+            color: white;
+            padding: 8px 15px;
+            font-size: 0.9rem;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+            .btn-pastel-danger:hover {
+                background: #ff4775;
+                transform: translateY(-1px);
+                color: white;
+            }
+
+        .btn-pastel-info {
+            background: #7ec4cf;
+            border: none;
+            color: white;
+            padding: 8px 15px;
+            font-size: 0.9rem;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+            .btn-pastel-info:hover {
+                background: #5cb3c1;
+                transform: translateY(-1px);
+                color: white;
+            }
+
+        .badge-medical {
+            background: #ffb6c1;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .badge-grooming {
+            background: #a8e6cf;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .table-custom {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+            .table-custom thead {
+                background: #e91e63;
+                color: white;
+            }
+
+            .table-custom th {
+                border: none;
+                padding: 20px 15px;
+                font-weight: 600;
+                font-size: 1.1rem;
+            }
+
+            .table-custom td {
+                padding: 20px 15px;
+                vertical-align: middle;
+                border-color: #f8f9fa;
+                font-size: 1rem;
+            }
+
+            .table-custom tbody tr:hover {
+                background-color: #fff5f7;
+            }
+
+        .empty-state {
+            text-align: center;
+            padding: 80px 20px;
+            color: #666;
+        }
+
+            .empty-state .icon {
+                font-size: 5rem;
+                margin-bottom: 30px;
+                color: #ffb6c1;
+            }
+
+            .empty-state h4 {
+                color: #e91e63;
+                margin-bottom: 15px;
+            }
+
+        .back-link {
+            color: #e91e63;
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: inline-block;
+            font-size: 1.1rem;
+        }
+
+            .back-link:hover {
+                color: #ff91a4;
+            }
+
+        .actions-header {
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .actions-cell {
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .btn-group-actions {
+            display: flex;
+            gap: 5px;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="appointments-page">
+        <div class="container">
+            <a href="@Url.Action("Index", "HomeControlador")" class="back-link">← Volver al Inicio</a>
+
+            <div class="appointments-container">
+                <div class="page-header">
+                    <h2>📅 Mis Citas Agendadas</h2>
+                    <p>Revisa el historial de citas para tus mascotas</p>
+                </div>
+
+
+                @if (TempData["Success"] != null)
+                {
+                    <div class="alert alert-success alert-dismissible fade show mb-4" role="alert">
+                        ✅ @TempData["Success"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                }
+
+                @if (TempData["Error"] != null)
+                {
+                    <div class="alert alert-danger alert-dismissible fade show mb-4" role="alert">
+                        ❌ @TempData["Error"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                }
+
+                @if (!Model.Any())
+                {
+                    <div class="empty-state">
+                        <div class="icon">📭</div>
+                        <h4>No tienes citas agendadas</h4>
+                        <p class="mb-4">¡Programa la primera cita para tu mascota!</p>
+                        <a href="@Url.Action("Formulario", "CitasControlador")" class="btn btn-pastel-primary">Agendar Mi Primera Cita</a>
+                    </div>
+                }
+                else
+                {
+                    <div class="table-responsive">
+                        <table class="table table-custom">
+                            <thead>
+                                <tr>
+                                    <th>Tipo</th>
+                                    <th>Fecha</th>
+                                    <th>Hora</th>
+                                    <th>Mascota</th>
+                                    <th>Animal</th>
+                                    <th>Dueño</th>
+                                    <th>Descripción</th>
+                                    <th class="actions-header">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td>
+                                            @if (item.TipoCita == "Médica")
+                                            {
+                                                <span class="badge-medical">🏥 Médica</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge-grooming">✂️ Estilización</span>
+                                            }
+                                        </td>
+                                        <td>
+                                            <strong>@item.Fecha.ToString("dd/MM/yyyy")</strong>
+                                        </td>
+                                        <td>
+                                            <span class="text-success fw-bold">@item.Hora.ToString(@"hh\:mm")</span>
+                                        </td>
+                                        <td>
+                                            <strong>@item.NombreMascota</strong>
+                                        </td>
+                                        <td>@item.TipoAnimal</td>
+                                        <td>@item.NombreCompletoDueno</td>
+                                        <td>
+                                            @if (!string.IsNullOrEmpty(item.Descripcion))
+                                            {
+                                                <span class="text-muted">@item.Descripcion</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="text-muted">-</span>
+                                            }
+                                        </td>
+                                        <td class="actions-cell">
+                                            <div class="btn-group-actions">
+                                                <!-- Botón VER DETALLES -->
+                                                <a href="@Url.Action("Details", "CitasControlador", new { id = item.Id })"
+                                                   class="btn btn-pastel-info"
+                                                   title="Ver detalles de la cita">
+                                                    👁️ Ver
+                                                </a>
+
+                                                <!-- Botón ELIMINAR -->
+                                                <form method="post"
+                                                      action="@Url.Action("Delete", "CitasControlador", new { id = item.Id })"
+                                                      onsubmit="return confirm('¿Estás seguro de que deseas eliminar la cita de @item.NombreMascota para el @item.Fecha.ToString("dd/MM/yyyy")?');"
+                                                      style="display: inline;">
+                                                    @Html.AntiForgeryToken()
+                                                    <button type="submit" class="btn btn-pastel-danger" title="Eliminar cita">
+                                                        🗑️ Eliminar
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="text-center">
+                        <a href="@Url.Action("Index", "HomeControlador")" class="btn btn-pastel-primary">← Volver al Inicio</a>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

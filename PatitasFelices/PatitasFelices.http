@@ -1,0 +1,6 @@
+@PatitasFelices_HostAddress = http://localhost:5197
+
+GET {{PatitasFelices_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
